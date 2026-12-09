@@ -37,3 +37,33 @@ add_test(
     --build ${CMAKE_CURRENT_BINARY_DIR}
     --target ${MY_BASE_PROJECT_NAME_FULL}_IncludeCompileTest
   )
+
+add_library(${MY_BASE_PROJECT_NAME_FULL}_countl_zero STATIC EXCLUDE_FROM_ALL)
+target_compile_features(${MY_BASE_PROJECT_NAME_FULL}_countl_zero PUBLIC cxx_std_20)
+target_sources(${MY_BASE_PROJECT_NAME_FULL}_countl_zero PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source/countl_zero.cpp")
+target_link_libraries(${MY_BASE_PROJECT_NAME_FULL}_countl_zero
+  PRIVATE
+    ${MY_BASE_PROJECT_NAME_NAMESPACE}::${MY_BASE_PROJECT_NAME_LEAFNAME}::Include
+  )
+
+add_test(
+  NAME ${MY_BASE_PROJECT_NAME_NAMESPACE}.${MY_BASE_PROJECT_NAME_LEAFNAME}.countl_zero
+  COMMAND ${CMAKE_COMMAND}
+    --build ${CMAKE_CURRENT_BINARY_DIR}
+    --target ${MY_BASE_PROJECT_NAME_FULL}_countl_zero
+  )
+
+add_library(${MY_BASE_PROJECT_NAME_FULL}_bit_width STATIC EXCLUDE_FROM_ALL)
+target_compile_features(${MY_BASE_PROJECT_NAME_FULL}_bit_width PUBLIC cxx_std_20)
+target_sources(${MY_BASE_PROJECT_NAME_FULL}_bit_width PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source/bit_width.cpp")
+target_link_libraries(${MY_BASE_PROJECT_NAME_FULL}_bit_width
+  PRIVATE
+    ${MY_BASE_PROJECT_NAME_NAMESPACE}::${MY_BASE_PROJECT_NAME_LEAFNAME}::Include
+  )
+
+add_test(
+  NAME ${MY_BASE_PROJECT_NAME_NAMESPACE}.${MY_BASE_PROJECT_NAME_LEAFNAME}.bit_width
+  COMMAND ${CMAKE_COMMAND}
+    --build ${CMAKE_CURRENT_BINARY_DIR}
+    --target ${MY_BASE_PROJECT_NAME_FULL}_bit_width
+  )
